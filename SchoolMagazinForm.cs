@@ -1,3 +1,5 @@
+using SchoolMagazin;
+
 namespace SchoolMagazine
 {
     public partial class SchoolMagazineForm : Form
@@ -110,9 +112,34 @@ namespace SchoolMagazine
                 $" Отчисленных: {expelled}  Должников: {hasDebt}  Средняя оценка: {averageGrade:0.00}";
         }
 
-        private void btnAdd_Click(object sender, EventArgs e)
+        private void btnEdit_Click(object sender, EventArgs e)
         {
             using (var editForm = new StudentEditForm())
+            {
+
+            }
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            using (var editForm = new StudentAddForm())
+            {
+                if (editForm.ShowDialog() == DialogResult.OK)
+                {
+                    var newStudent = Form.NewStudent;
+                    if (newStudent != null)
+                    {
+                        students.Add(newStudent);
+                        dataGridView1.DataSource = null;
+                        dataGridView1.DataSource = students;
+                    }
+                }
+            }
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            using (var editForm = new StudentDeleteForm())
             {
 
             }
