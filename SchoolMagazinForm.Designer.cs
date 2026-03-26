@@ -60,7 +60,6 @@ namespace SchoolMagazine
             statusStrip1.Size = new Size(800, 22);
             statusStrip1.TabIndex = 1;
             statusStrip1.Text = "statusStrip1";
-            statusStrip1.ItemClicked += statusStrip1_ItemClicked;
             // 
             // toolStripStatusLabel1
             // 
@@ -84,7 +83,6 @@ namespace SchoolMagazine
             statusStrip2.Size = new Size(802, 22);
             statusStrip2.TabIndex = 0;
             statusStrip2.Text = "statusStrip2";
-            statusStrip2.ItemClicked += statusStrip2_ItemClicked;
             // 
             // btnAdd
             // 

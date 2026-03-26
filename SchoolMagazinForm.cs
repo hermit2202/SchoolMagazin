@@ -1,4 +1,4 @@
-using SchoolMagazin;
+using SchoolMagazine;
 
 namespace SchoolMagazine
 {
@@ -12,8 +12,9 @@ namespace SchoolMagazine
             Students();
             dataGridView1.DataSource = students;
             dataGridView1.CellPainting += DataGridView1_CellPainting;
-
             UpdateStatistics();
+
+            btnAdd.Click += btnAdd_Click;
         }
 
         private void DataGridView1_CellPainting(object? sender, DataGridViewCellPaintingEventArgs e)
@@ -122,16 +123,26 @@ namespace SchoolMagazine
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            using (var editForm = new StudentAddForm())
+            using (var addForm = new StudentAddForm())
             {
-                if (editForm.ShowDialog() == DialogResult.OK)
+                var result = addForm.ShowDialog();
+
+                if (result == DialogResult.OK)
                 {
-                    var newStudent = Form.NewStudent;
-                    if (newStudent != null)
+                    if (addForm.NewStudent != null)
                     {
-                        students.Add(newStudent);
+                        students.Add(addForm.NewStudent);
+
                         dataGridView1.DataSource = null;
                         dataGridView1.DataSource = students;
+
+                        UpdateStatistics();
+
+                        MessageBox.Show("Студент добавлен!");
+                    }
+                    else
+                    {
+                        MessageBox.Show("NewStudent = null");
                     }
                 }
             }
@@ -143,16 +154,6 @@ namespace SchoolMagazine
             {
 
             }
-        }
-
-        private void statusStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
-        {
-
-        }
-
-        private void statusStrip2_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
-        {
-
         }
     }
 }

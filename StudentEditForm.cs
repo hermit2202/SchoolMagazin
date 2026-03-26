@@ -1,4 +1,4 @@
-namespace SchoolMagazin
+namespace SchoolMagazine
 {
     public partial class StudentEditForm : Form
     {
